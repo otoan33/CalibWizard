@@ -1,0 +1,14 @@
+<UserControl x:Class="App.Screens.MeasurementScreenBase"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="16">
+        <TextBlock x:Name="ProcessNameText" DockPanel.Dock="Top" FontSize="20" FontWeight="Bold" Margin="0,0,0,16"/>
+        <Button DockPanel.Dock="Bottom" HorizontalAlignment="Right" Content="中断" Padding="16,8"
+                Margin="0,16,0,0" Click="InterruptButton_Click"/>
+        <StackPanel>
+            <TextBlock Text="実行状態: ● 実行中" FontSize="16" Margin="0,0,0,8"/>
+            <TextBlock Text="外部システム状態: RC+ 接続中 ／ 計測ソフト 接続中" Margin="0,0,0,8"/>
+            <TextBlock x:Name="MessageText" Foreground="DarkOrange" TextWrapping="Wrap"/>
+        </StackPanel>
+    </DockPanel>
+</UserControl>

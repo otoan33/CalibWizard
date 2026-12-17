@@ -1,0 +1,14 @@
+<UserControl x:Class="App.Screens.ProcessSelectionScreen"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top" Text="キャリブウィザード" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
+        <TextBlock DockPanel.Dock="Top" Text="接続状態:　● RC+ 接続中　　● レーザートラッカーソフト 接続中" Margin="0,0,0,16"/>
+        <Button x:Name="StartButton" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Content="開始 &gt;&gt;"
+                Padding="16,8" Margin="0,16,0,0" IsEnabled="False" Click="StartButton_Click"/>
+        <StackPanel>
+            <TextBlock Text="プロセスを選択してください" Margin="0,0,0,12"/>
+            <ListBox x:Name="ProcessListBox" SelectionChanged="ProcessListBox_SelectionChanged"/>
+        </StackPanel>
+    </DockPanel>
+</UserControl>
