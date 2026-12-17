@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Input;
 using App.Core;
 using App.Screens;
 
@@ -13,6 +14,18 @@ public partial class MainWindow : Window
         InitializeComponent();
         ShowProcessSelection();
     }
+
+    private void Header_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ButtonState == MouseButtonState.Pressed)
+        {
+            DragMove();
+        }
+    }
+
+    private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
     private void ShowProcessSelection()
     {

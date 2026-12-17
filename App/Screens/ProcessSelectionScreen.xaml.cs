@@ -6,6 +6,8 @@ namespace App.Screens;
 
 public partial class ProcessSelectionScreen : UserControl
 {
+    private ProcessType? _selected;
+
     public event EventHandler<ProcessType>? ProcessSelected;
 
     public ProcessSelectionScreen()
@@ -14,18 +16,37 @@ public partial class ProcessSelectionScreen : UserControl
 
         foreach (var process in ProcessCatalog.All)
         {
-            ProcessListBox.Items.Add(new ListBoxItem { Content = process.DisplayName, Tag = process.Type });
+            var radio = new RadioButton
+            {
+                Style = (Style)FindResource("CardRadio"),
+                GroupName = "Process",
+                Tag = process.Type,
+                Margin = new Thickness(0, 0, 12, 12),
+                Content = new TextBlock
+                {
+                    Text = process.DisplayName,
+                    FontSize = 15,
+                    FontWeight = FontWeights.SemiBold,
+                    TextWrapping = TextWrapping.Wrap
+                }
+            };
+            radio.Checked += ProcessRadio_Checked;
+            ProcessGrid.Children.Add(radio);
         }
     }
 
-    private void ProcessListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void ProcessRadio_Checked(object sender, RoutedEventArgs e)
     {
-        StartButton.IsEnabled = ProcessListBox.SelectedItem != null;
+        if (sender is RadioButton { Tag: ProcessType type })
+        {
+            _selected = type;
+            StartButton.IsEnabled = true;
+        }
     }
 
     private void StartButton_Click(object sender, RoutedEventArgs e)
     {
-        if (ProcessListBox.SelectedItem is ListBoxItem { Tag: ProcessType type })
+        if (_selected is { } type)
         {
             ProcessSelected?.Invoke(this, type);
         }

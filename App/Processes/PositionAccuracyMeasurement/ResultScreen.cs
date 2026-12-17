@@ -11,7 +11,8 @@ public sealed class ResultScreen : ResultScreenBase
         SetBody(new TextBlock
         {
             Text = "位置精度効果測定の結果表示欄（詳細はプロセスごとの個別仕様で定義）",
-            TextWrapping = TextWrapping.Wrap
+            TextWrapping = TextWrapping.Wrap,
+            Style = (Style)Application.Current.FindResource("BodyText")
         });
     }
 }

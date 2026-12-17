@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace App.Screens;
 
@@ -13,13 +14,16 @@ public partial class ResultScreenBase : UserControl
     {
         InitializeComponent();
         ProcessNameText.Text = processName;
-        OutcomeText.Text = "測定結果: " + outcome switch
+
+        var (label, colorKey) = outcome switch
         {
-            MeasurementOutcome.Success => "成功",
-            MeasurementOutcome.Failure => "失敗",
-            MeasurementOutcome.Interrupted => "中断",
-            _ => "-"
+            MeasurementOutcome.Success => ("成功", "Success"),
+            MeasurementOutcome.Failure => ("失敗", "Danger"),
+            MeasurementOutcome.Interrupted => ("中断", "Warning"),
+            _ => ("-", "TextMuted")
         };
+        OutcomeText.Text = "測定結果: " + label;
+        OutcomeBadge.Background = (Brush)FindResource(colorKey);
     }
 
     protected void SetBody(UIElement content)
