@@ -27,19 +27,7 @@
                     </StackPanel>
                 </Grid>
 
-                <DockPanel Margin="32,8,32,32">
-                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,20">
-                        <TextBlock Text="キャリブレーション" Style="{StaticResource PageTitle}"/>
-                        <TextBlock Style="{StaticResource BodyText}" Margin="0,6,0,0"
-                                   Text="実行するプロセスを選択してください。"/>
-                    </StackPanel>
-
-                    <Button x:Name="ProceedButton" DockPanel.Dock="Bottom" Style="{StaticResource PrimaryButton}"
-                            HorizontalAlignment="Right" Content="進む &gt;&gt;" Margin="0,20,0,0" IsEnabled="False"
-                            Click="ProceedButton_Click"/>
-
-                    <UniformGrid x:Name="ProcessGrid" Columns="3" Rows="2"/>
-                </DockPanel>
+                <ContentControl x:Name="ScreenHost" Margin="32,8,32,32"/>
             </DockPanel>
         </Border>
     </Grid>
