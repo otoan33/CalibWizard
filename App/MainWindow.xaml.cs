@@ -36,6 +36,10 @@ namespace App
                 {
                     ShowToolMeasurementConditionScreen();
                 }
+                else if (name == "ロボット座標測定")
+                {
+                    ShowRobotCoordinateMeasurementConditionScreen();
+                }
                 else
                 {
                     MessageBox.Show($"「{name}」を選択しました。", "進む");
@@ -62,6 +66,29 @@ namespace App
         private void ShowToolMeasurementResultScreen(ToolMeasurementConditions conditions)
         {
             var screen = new ToolMeasurementResultScreen(conditions);
+            screen.ApplyRequested += (_, _) => MessageBox.Show("適用しました。", "適用");
+            screen.FinishRequested += (_, _) => ShowSelectionScreen();
+            ScreenHost.Content = screen;
+        }
+
+        private void ShowRobotCoordinateMeasurementConditionScreen()
+        {
+            var screen = new RobotCoordinateMeasurementConditionScreen();
+            screen.BackRequested += (_, _) => ShowSelectionScreen();
+            screen.NextRequested += (_, _) => ShowRobotCoordinateMeasurementMeasuringScreen();
+            ScreenHost.Content = screen;
+        }
+
+        private void ShowRobotCoordinateMeasurementMeasuringScreen()
+        {
+            var screen = new RobotCoordinateMeasurementMeasuringScreen();
+            screen.NextRequested += (_, _) => ShowRobotCoordinateMeasurementResultScreen();
+            ScreenHost.Content = screen;
+        }
+
+        private void ShowRobotCoordinateMeasurementResultScreen()
+        {
+            var screen = new RobotCoordinateMeasurementResultScreen();
             screen.ApplyRequested += (_, _) => MessageBox.Show("適用しました。", "適用");
             screen.FinishRequested += (_, _) => ShowSelectionScreen();
             ScreenHost.Content = screen;
