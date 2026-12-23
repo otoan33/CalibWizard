@@ -8,7 +8,7 @@ namespace App.Screens
         public event EventHandler? ApplyRequested;
         public event EventHandler? FinishRequested;
 
-        public TrajectoryAccuracyMeasurementResultScreen()
+        public TrajectoryAccuracyMeasurementResultScreen(TrajectoryAccuracyMeasurementConditions conditions)
         {
             InitializeComponent();
         }

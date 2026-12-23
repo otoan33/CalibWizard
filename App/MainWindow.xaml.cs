@@ -114,20 +114,20 @@ namespace App
         {
             var screen = new ReducerRippleMeasurementConditionScreen();
             screen.BackRequested += (_, _) => ShowSelectionScreen();
-            screen.NextRequested += (_, _) => ShowReducerRippleMeasurementMeasuringScreen();
+            screen.NextRequested += (_, conditions) => ShowReducerRippleMeasurementMeasuringScreen(conditions);
             ScreenHost.Content = screen;
         }
 
-        private void ShowReducerRippleMeasurementMeasuringScreen()
+        private void ShowReducerRippleMeasurementMeasuringScreen(ReducerRippleMeasurementConditions conditions)
         {
-            var screen = new ReducerRippleMeasurementMeasuringScreen();
-            screen.NextRequested += (_, _) => ShowReducerRippleMeasurementResultScreen();
+            var screen = new ReducerRippleMeasurementMeasuringScreen(conditions);
+            screen.NextRequested += (_, measuredConditions) => ShowReducerRippleMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
         }
 
-        private void ShowReducerRippleMeasurementResultScreen()
+        private void ShowReducerRippleMeasurementResultScreen(ReducerRippleMeasurementConditions conditions)
         {
-            var screen = new ReducerRippleMeasurementResultScreen();
+            var screen = new ReducerRippleMeasurementResultScreen(conditions);
             screen.ApplyRequested += (_, _) => MessageBox.Show("適用しました。", "適用");
             screen.FinishRequested += (_, _) => ShowSelectionScreen();
             ScreenHost.Content = screen;
@@ -137,20 +137,20 @@ namespace App
         {
             var screen = new GeometryErrorMeasurementConditionScreen();
             screen.BackRequested += (_, _) => ShowSelectionScreen();
-            screen.NextRequested += (_, _) => ShowGeometryErrorMeasurementMeasuringScreen();
+            screen.NextRequested += (_, conditions) => ShowGeometryErrorMeasurementMeasuringScreen(conditions);
             ScreenHost.Content = screen;
         }
 
-        private void ShowGeometryErrorMeasurementMeasuringScreen()
+        private void ShowGeometryErrorMeasurementMeasuringScreen(GeometryErrorMeasurementConditions conditions)
         {
-            var screen = new GeometryErrorMeasurementMeasuringScreen();
-            screen.NextRequested += (_, _) => ShowGeometryErrorMeasurementResultScreen();
+            var screen = new GeometryErrorMeasurementMeasuringScreen(conditions);
+            screen.NextRequested += (_, measuredConditions) => ShowGeometryErrorMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
         }
 
-        private void ShowGeometryErrorMeasurementResultScreen()
+        private void ShowGeometryErrorMeasurementResultScreen(GeometryErrorMeasurementConditions conditions)
         {
-            var screen = new GeometryErrorMeasurementResultScreen();
+            var screen = new GeometryErrorMeasurementResultScreen(conditions);
             screen.ApplyRequested += (_, _) => MessageBox.Show("適用しました。", "適用");
             screen.FinishRequested += (_, _) => ShowSelectionScreen();
             ScreenHost.Content = screen;
@@ -160,20 +160,20 @@ namespace App
         {
             var screen = new PositionAccuracyMeasurementConditionScreen();
             screen.BackRequested += (_, _) => ShowSelectionScreen();
-            screen.NextRequested += (_, _) => ShowPositionAccuracyMeasurementMeasuringScreen();
+            screen.NextRequested += (_, conditions) => ShowPositionAccuracyMeasurementMeasuringScreen(conditions);
             ScreenHost.Content = screen;
         }
 
-        private void ShowPositionAccuracyMeasurementMeasuringScreen()
+        private void ShowPositionAccuracyMeasurementMeasuringScreen(PositionAccuracyMeasurementConditions conditions)
         {
-            var screen = new PositionAccuracyMeasurementMeasuringScreen();
-            screen.NextRequested += (_, _) => ShowPositionAccuracyMeasurementResultScreen();
+            var screen = new PositionAccuracyMeasurementMeasuringScreen(conditions);
+            screen.NextRequested += (_, measuredConditions) => ShowPositionAccuracyMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
         }
 
-        private void ShowPositionAccuracyMeasurementResultScreen()
+        private void ShowPositionAccuracyMeasurementResultScreen(PositionAccuracyMeasurementConditions conditions)
         {
-            var screen = new PositionAccuracyMeasurementResultScreen();
+            var screen = new PositionAccuracyMeasurementResultScreen(conditions);
             screen.ApplyRequested += (_, _) => MessageBox.Show("適用しました。", "適用");
             screen.FinishRequested += (_, _) => ShowSelectionScreen();
             ScreenHost.Content = screen;
@@ -183,20 +183,20 @@ namespace App
         {
             var screen = new TrajectoryAccuracyMeasurementConditionScreen();
             screen.BackRequested += (_, _) => ShowSelectionScreen();
-            screen.NextRequested += (_, _) => ShowTrajectoryAccuracyMeasurementMeasuringScreen();
+            screen.NextRequested += (_, conditions) => ShowTrajectoryAccuracyMeasurementMeasuringScreen(conditions);
             ScreenHost.Content = screen;
         }
 
-        private void ShowTrajectoryAccuracyMeasurementMeasuringScreen()
+        private void ShowTrajectoryAccuracyMeasurementMeasuringScreen(TrajectoryAccuracyMeasurementConditions conditions)
         {
-            var screen = new TrajectoryAccuracyMeasurementMeasuringScreen();
-            screen.NextRequested += (_, _) => ShowTrajectoryAccuracyMeasurementResultScreen();
+            var screen = new TrajectoryAccuracyMeasurementMeasuringScreen(conditions);
+            screen.NextRequested += (_, measuredConditions) => ShowTrajectoryAccuracyMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
         }
 
-        private void ShowTrajectoryAccuracyMeasurementResultScreen()
+        private void ShowTrajectoryAccuracyMeasurementResultScreen(TrajectoryAccuracyMeasurementConditions conditions)
         {
-            var screen = new TrajectoryAccuracyMeasurementResultScreen();
+            var screen = new TrajectoryAccuracyMeasurementResultScreen(conditions);
             screen.ApplyRequested += (_, _) => MessageBox.Show("適用しました。", "適用");
             screen.FinishRequested += (_, _) => ShowSelectionScreen();
             ScreenHost.Content = screen;

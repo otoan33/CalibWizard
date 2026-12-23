@@ -5,8 +5,40 @@
         <TextBlock DockPanel.Dock="Top" Text="位置精度効果測定：測定" Style="{StaticResource PageTitle}" Margin="0,0,0,20"/>
 
         <Button x:Name="NextButton" DockPanel.Dock="Bottom" Style="{StaticResource PrimaryButton}"
-                HorizontalAlignment="Right" Content="次へ &gt;&gt;" Margin="0,20,0,0" Click="NextButton_Click"/>
+                HorizontalAlignment="Right" Content="次へ &gt;&gt;" Margin="0,20,0,0" IsEnabled="False"
+                Click="NextButton_Click"/>
 
-        <Border Style="{StaticResource Card}"/>
+        <StackPanel>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="条件" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="ConditionText" Style="{StaticResource BodyText}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="補正無効測定" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="CompensationOffStartButton" Style="{StaticResource PrimaryButton}"
+                                Content="測定開始" Click="CompensationOffStartButton_Click"/>
+                        <TextBlock x:Name="CompensationOffStatusText" Text="未実行" VerticalAlignment="Center"
+                                   FontWeight="SemiBold" Margin="16,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="補正有効測定" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="CompensationOnStartButton" Style="{StaticResource PrimaryButton}"
+                                Content="測定開始" IsEnabled="False" Click="CompensationOnStartButton_Click"/>
+                        <TextBlock x:Name="CompensationOnStatusText" Text="未実行" VerticalAlignment="Center"
+                                   FontWeight="SemiBold" Margin="16,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
     </DockPanel>
 </UserControl>

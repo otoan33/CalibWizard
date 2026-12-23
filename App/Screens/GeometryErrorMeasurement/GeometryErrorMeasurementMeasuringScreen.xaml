@@ -5,8 +5,20 @@
         <TextBlock DockPanel.Dock="Top" Text="機構誤差測定：測定" Style="{StaticResource PageTitle}" Margin="0,0,0,20"/>
 
         <Button x:Name="NextButton" DockPanel.Dock="Bottom" Style="{StaticResource PrimaryButton}"
-                HorizontalAlignment="Right" Content="次へ &gt;&gt;" Margin="0,20,0,0" Click="NextButton_Click"/>
+                HorizontalAlignment="Right" Content="次へ &gt;&gt;" Margin="0,20,0,0" IsEnabled="False"
+                Click="NextButton_Click"/>
 
-        <Border Style="{StaticResource Card}"/>
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="条件" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,8"/>
+                <TextBlock x:Name="ConditionText" Style="{StaticResource BodyText}" Margin="0,0,0,16"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="StartButton" Style="{StaticResource PrimaryButton}"
+                            Content="測定開始" Click="StartButton_Click"/>
+                    <TextBlock x:Name="StatusText" Text="未実行" VerticalAlignment="Center"
+                               FontWeight="SemiBold" Margin="16,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
     </DockPanel>
 </UserControl>

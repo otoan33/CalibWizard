@@ -12,6 +12,73 @@
         <Button x:Name="NextButton" DockPanel.Dock="Bottom" Style="{StaticResource PrimaryButton}"
                 HorizontalAlignment="Right" Content="次へ &gt;&gt;" Margin="0,20,0,0" Click="NextButton_Click"/>
 
-        <Border Style="{StaticResource Card}"/>
+        <TextBlock x:Name="ValidationMessageText" DockPanel.Dock="Bottom" Foreground="{StaticResource Danger}"
+                   FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap"/>
+
+        <StackPanel>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="ツール番号" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,12"/>
+                    <TextBox x:Name="ToolNumberTextBox" Style="{StaticResource ModernTextBox}" Width="120"
+                             HorizontalAlignment="Left" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="ハンド質量特性" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel Margin="0,0,24,0">
+                            <TextBlock Text="質量" Style="{StaticResource FieldLabel}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox x:Name="HandMassTextBox" Style="{StaticResource ModernTextBox}" Width="120"
+                                         PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                                <TextBlock Text="kg" Style="{StaticResource BodyText}" VerticalAlignment="Center"
+                                           Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,24,0">
+                            <TextBlock Text="重心位置X" Style="{StaticResource FieldLabel}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox x:Name="CenterOfGravityXTextBox" Style="{StaticResource ModernTextBox}" Width="120"
+                                         PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                                <TextBlock Text="mm" Style="{StaticResource BodyText}" VerticalAlignment="Center"
+                                           Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,24,0">
+                            <TextBlock Text="重心位置Y" Style="{StaticResource FieldLabel}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox x:Name="CenterOfGravityYTextBox" Style="{StaticResource ModernTextBox}" Width="120"
+                                         PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                                <TextBlock Text="mm" Style="{StaticResource BodyText}" VerticalAlignment="Center"
+                                           Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="重心位置Z" Style="{StaticResource FieldLabel}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox x:Name="CenterOfGravityZTextBox" Style="{StaticResource ModernTextBox}" Width="120"
+                                         PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                                <TextBlock Text="mm" Style="{StaticResource BodyText}" VerticalAlignment="Center"
+                                           Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="測定ポイントファイル" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="MeasurementPointFileTextBox" Style="{StaticResource ModernTextBox}"
+                                 Width="360" IsReadOnly="True"/>
+                        <Button x:Name="SelectFileButton" Style="{StaticResource SecondaryButton}" Content="ファイル選択"
+                                Margin="8,0,0,0" Click="SelectFileButton_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
     </DockPanel>
 </UserControl>

@@ -12,6 +12,79 @@
         <Button x:Name="NextButton" DockPanel.Dock="Bottom" Style="{StaticResource PrimaryButton}"
                 HorizontalAlignment="Right" Content="次へ &gt;&gt;" Margin="0,20,0,0" Click="NextButton_Click"/>
 
-        <Border Style="{StaticResource Card}"/>
+        <TextBlock x:Name="ValidationMessageText" DockPanel.Dock="Bottom" Foreground="{StaticResource Danger}"
+                   FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap"/>
+
+        <StackPanel>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="対象軸" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="AxisJ1RadioButton" GroupName="TargetAxis" Content="J1" Tag="J1"
+                                     Margin="0,0,16,0" VerticalAlignment="Center"/>
+                        <RadioButton x:Name="AxisJ2RadioButton" GroupName="TargetAxis" Content="J2" Tag="J2"
+                                     Margin="0,0,16,0" VerticalAlignment="Center"/>
+                        <RadioButton x:Name="AxisJ3RadioButton" GroupName="TargetAxis" Content="J3" Tag="J3"
+                                     Margin="0,0,16,0" VerticalAlignment="Center"/>
+                        <RadioButton x:Name="AxisJ4RadioButton" GroupName="TargetAxis" Content="J4" Tag="J4"
+                                     Margin="0,0,16,0" VerticalAlignment="Center"/>
+                        <RadioButton x:Name="AxisJ5RadioButton" GroupName="TargetAxis" Content="J5" Tag="J5"
+                                     Margin="0,0,16,0" VerticalAlignment="Center"/>
+                        <RadioButton x:Name="AxisJ6RadioButton" GroupName="TargetAxis" Content="J6" Tag="J6"
+                                     VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="測定開始姿勢" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,12"/>
+                    <UniformGrid Columns="6">
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock Text="J1" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="J1TextBox" Style="{StaticResource ModernTextBox}"
+                                     PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock Text="J2" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="J2TextBox" Style="{StaticResource ModernTextBox}"
+                                     PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock Text="J3" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="J3TextBox" Style="{StaticResource ModernTextBox}"
+                                     PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock Text="J4" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="J4TextBox" Style="{StaticResource ModernTextBox}"
+                                     PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock Text="J5" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="J5TextBox" Style="{StaticResource ModernTextBox}"
+                                     PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="J6" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="J6TextBox" Style="{StaticResource ModernTextBox}"
+                                     PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="角度移動量" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="AngleMovementTextBox" Style="{StaticResource ModernTextBox}" Width="120"
+                                 PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                        <TextBlock Text="度" Style="{StaticResource BodyText}" VerticalAlignment="Center"
+                                   Margin="8,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
     </DockPanel>
 </UserControl>
