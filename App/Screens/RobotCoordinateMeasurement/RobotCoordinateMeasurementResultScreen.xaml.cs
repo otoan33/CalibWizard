@@ -8,9 +8,11 @@ namespace App.Screens
         public event EventHandler? ApplyRequested;
         public event EventHandler? FinishRequested;
 
-        public RobotCoordinateMeasurementResultScreen()
+        public RobotCoordinateMeasurementResultScreen(RobotCoordinateMeasurementConditions conditions)
         {
             InitializeComponent();
+
+            OffsetText.Text = $"X offset={conditions.XOffset}  Y offset={conditions.YOffset}  Z offset={conditions.ZOffset}";
         }
 
         private void ApplyButton_Click(object sender, RoutedEventArgs e)
