@@ -2,11 +2,11 @@ namespace App.Screens
 {
     public sealed class TrajectoryAccuracyMeasurementConditions
     {
-        public string ToolNumber { get; init; } = "";
-        public string HandMass { get; init; } = "";
-        public string CenterOfGravityX { get; init; } = "";
-        public string CenterOfGravityY { get; init; } = "";
-        public string CenterOfGravityZ { get; init; } = "";
+        public int ToolNumber { get; init; }
+        public double HandMass { get; init; }
+        public double CenterOfGravityX { get; init; }
+        public double CenterOfGravityY { get; init; }
+        public double CenterOfGravityZ { get; init; }
         public string MeasurementPointFilePath { get; init; } = "";
     }
 }

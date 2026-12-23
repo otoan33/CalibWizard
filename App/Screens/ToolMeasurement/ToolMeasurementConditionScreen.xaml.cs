@@ -40,8 +40,30 @@ namespace App.Screens
 
             var errors = new List<string>();
 
-            if (double.TryParse(J5StartTextBox.Text, out var j5Start) &&
-                double.TryParse(J5EndTextBox.Text, out var j5End))
+            var j1 = 0.0;
+            var j2 = 0.0;
+            var j3 = 0.0;
+            var j4 = 0.0;
+            var j5 = 0.0;
+            var j6 = 0.0;
+
+            if (!double.TryParse(J1TextBox.Text, out j1) ||
+                !double.TryParse(J2TextBox.Text, out j2) ||
+                !double.TryParse(J3TextBox.Text, out j3) ||
+                !double.TryParse(J4TextBox.Text, out j4) ||
+                !double.TryParse(J5TextBox.Text, out j5) ||
+                !double.TryParse(J6TextBox.Text, out j6))
+            {
+                errors.Add("NG：基準位置の値が数値として認識できません。");
+            }
+
+            var j5Start = 0.0;
+            var j5End = 0.0;
+            var j6Start = 0.0;
+            var j6End = 0.0;
+
+            if (double.TryParse(J5StartTextBox.Text, out j5Start) &
+                double.TryParse(J5EndTextBox.Text, out j5End))
             {
                 if (j5Start >= j5End)
                 {
@@ -53,8 +75,8 @@ namespace App.Screens
                 errors.Add("NG：J5単軸測定の角度が数値として認識できません。");
             }
 
-            if (double.TryParse(J6StartTextBox.Text, out var j6Start) &&
-                double.TryParse(J6EndTextBox.Text, out var j6End))
+            if (double.TryParse(J6StartTextBox.Text, out j6Start) &
+                double.TryParse(J6EndTextBox.Text, out j6End))
             {
                 if (j6Start >= j6End)
                 {
@@ -76,16 +98,16 @@ namespace App.Screens
 
             var conditions = new ToolMeasurementConditions
             {
-                J1 = J1TextBox.Text,
-                J2 = J2TextBox.Text,
-                J3 = J3TextBox.Text,
-                J4 = J4TextBox.Text,
-                J5 = J5TextBox.Text,
-                J6 = J6TextBox.Text,
-                J5Start = J5StartTextBox.Text,
-                J5End = J5EndTextBox.Text,
-                J6Start = J6StartTextBox.Text,
-                J6End = J6EndTextBox.Text,
+                J1 = j1,
+                J2 = j2,
+                J3 = j3,
+                J4 = j4,
+                J5 = j5,
+                J6 = j6,
+                J5Start = j5Start,
+                J5End = j5End,
+                J6Start = j6Start,
+                J6End = j6End,
             };
             NextRequested?.Invoke(this, conditions);
         }

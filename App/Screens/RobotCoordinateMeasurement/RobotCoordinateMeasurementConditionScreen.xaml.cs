@@ -33,13 +33,21 @@ namespace App.Screens
                 return;
             }
 
+            if (!double.TryParse(XOffsetTextBox.Text, out var xOffset) ||
+                !double.TryParse(YOffsetTextBox.Text, out var yOffset) ||
+                !double.TryParse(ZOffsetTextBox.Text, out var zOffset))
+            {
+                ValidationMessageText.Text = "NG：オフセットの値が数値として認識できません。";
+                return;
+            }
+
             ValidationMessageText.Text = "";
 
             var conditions = new RobotCoordinateMeasurementConditions
             {
-                XOffset = XOffsetTextBox.Text,
-                YOffset = YOffsetTextBox.Text,
-                ZOffset = ZOffsetTextBox.Text,
+                XOffset = xOffset,
+                YOffset = yOffset,
+                ZOffset = zOffset,
             };
             NextRequested?.Invoke(this, conditions);
         }

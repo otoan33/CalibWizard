@@ -46,18 +46,30 @@ namespace App.Screens
                 return;
             }
 
+            if (!double.TryParse(J1TextBox.Text, out var j1) ||
+                !double.TryParse(J2TextBox.Text, out var j2) ||
+                !double.TryParse(J3TextBox.Text, out var j3) ||
+                !double.TryParse(J4TextBox.Text, out var j4) ||
+                !double.TryParse(J5TextBox.Text, out var j5) ||
+                !double.TryParse(J6TextBox.Text, out var j6) ||
+                !double.TryParse(AngleMovementTextBox.Text, out var angleMovement))
+            {
+                ValidationMessageText.Text = "NG：数値項目が数値として認識できません。";
+                return;
+            }
+
             ValidationMessageText.Text = "";
 
             var conditions = new ReducerRippleMeasurementConditions
             {
                 TargetAxis = (string)selectedAxis.Tag,
-                J1 = J1TextBox.Text,
-                J2 = J2TextBox.Text,
-                J3 = J3TextBox.Text,
-                J4 = J4TextBox.Text,
-                J5 = J5TextBox.Text,
-                J6 = J6TextBox.Text,
-                AngleMovement = AngleMovementTextBox.Text,
+                J1 = j1,
+                J2 = j2,
+                J3 = j3,
+                J4 = j4,
+                J5 = j5,
+                J6 = j6,
+                AngleMovement = angleMovement,
             };
             NextRequested?.Invoke(this, conditions);
         }

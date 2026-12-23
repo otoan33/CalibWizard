@@ -57,15 +57,25 @@ namespace App.Screens
                 return;
             }
 
+            if (!int.TryParse(ToolNumberTextBox.Text, out var toolNumber) ||
+                !double.TryParse(HandMassTextBox.Text, out var handMass) ||
+                !double.TryParse(CenterOfGravityXTextBox.Text, out var cogX) ||
+                !double.TryParse(CenterOfGravityYTextBox.Text, out var cogY) ||
+                !double.TryParse(CenterOfGravityZTextBox.Text, out var cogZ))
+            {
+                ValidationMessageText.Text = "NG：数値項目が数値として認識できません。";
+                return;
+            }
+
             ValidationMessageText.Text = "";
 
             var conditions = new PositionAccuracyMeasurementConditions
             {
-                ToolNumber = ToolNumberTextBox.Text,
-                HandMass = HandMassTextBox.Text,
-                CenterOfGravityX = CenterOfGravityXTextBox.Text,
-                CenterOfGravityY = CenterOfGravityYTextBox.Text,
-                CenterOfGravityZ = CenterOfGravityZTextBox.Text,
+                ToolNumber = toolNumber,
+                HandMass = handMass,
+                CenterOfGravityX = cogX,
+                CenterOfGravityY = cogY,
+                CenterOfGravityZ = cogZ,
                 MeasurementPointFilePath = MeasurementPointFileTextBox.Text,
             };
             NextRequested?.Invoke(this, conditions);
