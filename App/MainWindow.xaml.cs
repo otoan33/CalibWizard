@@ -1,7 +1,5 @@
-using System.Text.RegularExpressions;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
+using App.Screens;
 
 namespace App
 {
@@ -10,45 +8,34 @@ namespace App
     /// </summary>
     public partial class MainWindow : Window
     {
-        private static readonly Regex NumericPattern = new(@"^-?\d*\.?\d*$");
-
         public MainWindow()
         {
             InitializeComponent();
+            ShowSelectionScreen();
         }
 
-        private void ProcessListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void ShowSelectionScreen()
         {
-            ProceedButton.IsEnabled = ProcessListBox.SelectedItem != null;
-        }
-
-        private void ProceedButton_Click(object sender, RoutedEventArgs e)
-        {
-            var selected = ((ListBoxItem)ProcessListBox.SelectedItem).Content as string;
-
-            if (selected == "ツール測定")
+            var screen = new ProcessSelectionScreen();
+            screen.ProcessSelected += (_, name) =>
             {
-                SelectionPanel.Visibility = Visibility.Collapsed;
-                ToolMeasurementConditionPanel.Visibility = Visibility.Visible;
-                return;
-            }
-
-            MessageBox.Show($"「{selected}」を選択しました。", "進む");
+                if (name == "ツール測定")
+                {
+                    ShowToolMeasurementConditionScreen();
+                }
+                else
+                {
+                    MessageBox.Show($"「{name}」を選択しました。", "進む");
+                }
+            };
+            ScreenHost.Content = screen;
         }
 
-        private void BackButton_Click(object sender, RoutedEventArgs e)
+        private void ShowToolMeasurementConditionScreen()
         {
-            ToolMeasurementConditionPanel.Visibility = Visibility.Collapsed;
-            SelectionPanel.Visibility = Visibility.Visible;
-        }
-
-        private void NumericTextBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
-        {
-            var textBox = (TextBox)sender;
-            var proposedText = textBox.Text
-                .Remove(textBox.SelectionStart, textBox.SelectionLength)
-                .Insert(textBox.SelectionStart, e.Text);
-            e.Handled = !NumericPattern.IsMatch(proposedText);
+            var screen = new ToolMeasurementConditionScreen();
+            screen.BackRequested += (_, _) => ShowSelectionScreen();
+            ScreenHost.Content = screen;
         }
     }
 }
