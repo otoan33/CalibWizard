@@ -1,12 +1,93 @@
-﻿<Window x:Class="App.MainWindow"
+<Window x:Class="App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:App"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="キャリブウィザード" Height="500" Width="640">
     <Grid>
+        <!-- プロセス選択画面 -->
+        <DockPanel x:Name="SelectionPanel" Margin="24">
+            <TextBlock DockPanel.Dock="Top" Text="キャリブウィザード" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
 
+            <Button x:Name="ProceedButton" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Content="進む"
+                    Padding="20,8" Margin="0,16,0,0" IsEnabled="False" Click="ProceedButton_Click"/>
+
+            <StackPanel>
+                <TextBlock Text="実行するプロセスを選択してください。" Margin="0,0,0,12"/>
+                <ListBox x:Name="ProcessListBox" SelectionChanged="ProcessListBox_SelectionChanged">
+                    <ListBoxItem Content="ツール測定"/>
+                    <ListBoxItem Content="ロボット座標測定"/>
+                    <ListBoxItem Content="減速機うねり測定"/>
+                    <ListBoxItem Content="機構誤差測定"/>
+                    <ListBoxItem Content="位置精度効果測定"/>
+                    <ListBoxItem Content="軌跡精度効果測定"/>
+                </ListBox>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- ツール測定：条件設定画面 -->
+        <DockPanel x:Name="ToolMeasurementConditionPanel" Margin="24" Visibility="Collapsed">
+            <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,0,0,20">
+                <Button DockPanel.Dock="Left" Content="&lt; 戻る" Padding="8,4" Click="BackButton_Click"/>
+                <TextBlock DockPanel.Dock="Left" Text="ツール測定：条件設定" FontSize="20" FontWeight="Bold"
+                           VerticalAlignment="Center" Margin="16,0,0,0"/>
+            </DockPanel>
+
+            <StackPanel>
+                <TextBlock Text="基準位置" FontWeight="Bold" Margin="0,0,0,8"/>
+                <UniformGrid Columns="6" Margin="0,0,0,20">
+                    <StackPanel Margin="0,0,8,0">
+                        <TextBlock Text="J1"/>
+                        <TextBox x:Name="J1TextBox" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,8,0">
+                        <TextBlock Text="J2"/>
+                        <TextBox x:Name="J2TextBox" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,8,0">
+                        <TextBlock Text="J3"/>
+                        <TextBox x:Name="J3TextBox" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,8,0">
+                        <TextBlock Text="J4"/>
+                        <TextBox x:Name="J4TextBox" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,8,0">
+                        <TextBlock Text="J5"/>
+                        <TextBox x:Name="J5TextBox" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="J6"/>
+                        <TextBox x:Name="J6TextBox" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                </UniformGrid>
+
+                <TextBlock Text="J5単軸測定" FontWeight="Bold" Margin="0,0,0,8"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                    <StackPanel Margin="0,0,16,0">
+                        <TextBlock Text="開始角度"/>
+                        <TextBox x:Name="J5StartTextBox" Width="100" HorizontalAlignment="Left"
+                                 PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="終了角度"/>
+                        <TextBox x:Name="J5EndTextBox" Width="100" HorizontalAlignment="Left"
+                                 PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Text="J6単軸測定" FontWeight="Bold" Margin="0,0,0,8"/>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,16,0">
+                        <TextBlock Text="開始角度"/>
+                        <TextBox x:Name="J6StartTextBox" Width="100" HorizontalAlignment="Left"
+                                 PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="終了角度"/>
+                        <TextBox x:Name="J6EndTextBox" Width="100" HorizontalAlignment="Left"
+                                 PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
     </Grid>
 </Window>
