@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace App.Screens
 {
@@ -25,28 +26,34 @@ namespace App.Screens
         private async void ReferencePositionStartButton_Click(object sender, RoutedEventArgs e)
         {
             ReferencePositionStartButton.IsEnabled = false;
-            ReferencePositionStatusText.Text = "測定中";
+            SetStatus(ReferencePositionStatusText, "測定中", "Accent");
             await Task.Delay(1000);
-            ReferencePositionStatusText.Text = "完了";
+            SetStatus(ReferencePositionStatusText, "完了", "Success");
             J5StartButton.IsEnabled = true;
         }
 
         private async void J5StartButton_Click(object sender, RoutedEventArgs e)
         {
             J5StartButton.IsEnabled = false;
-            J5StatusText.Text = "測定中";
+            SetStatus(J5StatusText, "測定中", "Accent");
             await Task.Delay(1000);
-            J5StatusText.Text = "完了";
+            SetStatus(J5StatusText, "完了", "Success");
             J6StartButton.IsEnabled = true;
         }
 
         private async void J6StartButton_Click(object sender, RoutedEventArgs e)
         {
             J6StartButton.IsEnabled = false;
-            J6StatusText.Text = "測定中";
+            SetStatus(J6StatusText, "測定中", "Accent");
             await Task.Delay(1000);
-            J6StatusText.Text = "完了";
+            SetStatus(J6StatusText, "完了", "Success");
             NextButton.IsEnabled = true;
+        }
+
+        private void SetStatus(TextBlock text, string label, string colorKey)
+        {
+            text.Text = label;
+            text.Foreground = (Brush)FindResource(colorKey);
         }
 
         private void NextButton_Click(object sender, RoutedEventArgs e)

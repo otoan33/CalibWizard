@@ -1,22 +1,17 @@
 <UserControl x:Class="App.Screens.ProcessSelectionScreen"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <DockPanel Margin="24">
-        <TextBlock DockPanel.Dock="Top" Text="キャリブウィザード" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
-
-        <Button x:Name="ProceedButton" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Content="進む"
-                Padding="20,8" Margin="0,16,0,0" IsEnabled="False" Click="ProceedButton_Click"/>
-
-        <StackPanel>
-            <TextBlock Text="実行するプロセスを選択してください。" Margin="0,0,0,12"/>
-            <ListBox x:Name="ProcessListBox" SelectionChanged="ProcessListBox_SelectionChanged">
-                <ListBoxItem Content="ツール測定"/>
-                <ListBoxItem Content="ロボット座標測定"/>
-                <ListBoxItem Content="減速機うねり測定"/>
-                <ListBoxItem Content="機構誤差測定"/>
-                <ListBoxItem Content="位置精度効果測定"/>
-                <ListBoxItem Content="軌跡精度効果測定"/>
-            </ListBox>
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+            <TextBlock Text="キャリブレーション" Style="{StaticResource PageTitle}"/>
+            <TextBlock Style="{StaticResource BodyText}" Margin="0,6,0,0"
+                       Text="実行するプロセスを選択してください。"/>
         </StackPanel>
+
+        <Button x:Name="ProceedButton" DockPanel.Dock="Bottom" Style="{StaticResource PrimaryButton}"
+                HorizontalAlignment="Right" Content="進む &gt;&gt;" Margin="0,20,0,0" IsEnabled="False"
+                Click="ProceedButton_Click"/>
+
+        <UniformGrid x:Name="ProcessGrid" Columns="3" Rows="2"/>
     </DockPanel>
 </UserControl>

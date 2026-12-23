@@ -98,5 +98,10 @@ namespace App.Screens
                 .Insert(textBox.SelectionStart, e.Text);
             e.Handled = !NumericPattern.IsMatch(proposedText);
         }
+
+        private void J1TextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
+        }
     }
 }
