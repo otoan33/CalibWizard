@@ -35,6 +35,22 @@ namespace App
         {
             var screen = new ToolMeasurementConditionScreen();
             screen.BackRequested += (_, _) => ShowSelectionScreen();
+            screen.NextRequested += (_, conditions) => ShowToolMeasurementMeasuringScreen(conditions);
+            ScreenHost.Content = screen;
+        }
+
+        private void ShowToolMeasurementMeasuringScreen(ToolMeasurementConditions conditions)
+        {
+            var screen = new ToolMeasurementMeasuringScreen(conditions);
+            screen.NextRequested += (_, measuredConditions) => ShowToolMeasurementResultScreen(measuredConditions);
+            ScreenHost.Content = screen;
+        }
+
+        private void ShowToolMeasurementResultScreen(ToolMeasurementConditions conditions)
+        {
+            var screen = new ToolMeasurementResultScreen(conditions);
+            screen.ApplyRequested += (_, _) => MessageBox.Show("適用しました。", "適用");
+            screen.FinishRequested += (_, _) => ShowSelectionScreen();
             ScreenHost.Content = screen;
         }
     }

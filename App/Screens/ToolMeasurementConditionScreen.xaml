@@ -8,6 +8,12 @@
                        VerticalAlignment="Center" Margin="16,0,0,0"/>
         </DockPanel>
 
+        <Button x:Name="NextButton" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Content="次へ"
+                Padding="20,8" Margin="0,16,0,0" Click="NextButton_Click"/>
+
+        <TextBlock x:Name="ValidationMessageText" DockPanel.Dock="Bottom" Foreground="Red"
+                   Margin="0,8,0,0" TextWrapping="Wrap"/>
+
         <StackPanel>
             <TextBlock Text="基準位置" FontWeight="Bold" Margin="0,0,0,8"/>
             <UniformGrid Columns="6" Margin="0,0,0,20">
