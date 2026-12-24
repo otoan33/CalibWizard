@@ -1,0 +1,36 @@
+using System.IO;
+using System.Text.Json;
+
+namespace App.Screens
+{
+    /// <summary>
+    /// 計測セッションごとの結果保存フォルダを作成し、条件をJSONとして保存する。
+    /// </summary>
+    public static class SessionStorage
+    {
+        private static readonly JsonSerializerOptions JsonOptions = new()
+        {
+            WriteIndented = true,
+        };
+
+        /// <summary>
+        /// "Results/yyyyMMdd_HHmmss_プロセス名" のセッションフォルダを作成する。
+        /// </summary>
+        public static string CreateSession(string processName)
+        {
+            var resultsRoot = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Results");
+            var sessionFolder = Path.Combine(resultsRoot, $"{DateTime.Now:yyyyMMdd_HHmmss}_{processName}");
+            Directory.CreateDirectory(sessionFolder);
+            return sessionFolder;
+        }
+
+        /// <summary>
+        /// 条件を "conditions.json" としてセッションフォルダに保存する。
+        /// </summary>
+        public static void SaveConditions<T>(string sessionFolder, T conditions)
+        {
+            var json = JsonSerializer.Serialize(conditions, JsonOptions);
+            File.WriteAllText(Path.Combine(sessionFolder, "conditions.json"), json);
+        }
+    }
+}

@@ -74,6 +74,9 @@ namespace App
 
         private void ShowToolMeasurementMeasuringScreen(ToolMeasurementConditions conditions)
         {
+            var sessionFolder = SessionStorage.CreateSession("ツール測定");
+            SessionStorage.SaveConditions(sessionFolder, conditions);
+
             var screen = new ToolMeasurementMeasuringScreen(conditions);
             screen.NextRequested += (_, measuredConditions) => ShowToolMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
@@ -97,6 +100,9 @@ namespace App
 
         private void ShowRobotCoordinateMeasurementMeasuringScreen(RobotCoordinateMeasurementConditions conditions)
         {
+            var sessionFolder = SessionStorage.CreateSession("ロボット座標測定");
+            SessionStorage.SaveConditions(sessionFolder, conditions);
+
             var screen = new RobotCoordinateMeasurementMeasuringScreen(conditions);
             screen.NextRequested += (_, measuredConditions) => ShowRobotCoordinateMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
@@ -120,6 +126,9 @@ namespace App
 
         private void ShowReducerRippleMeasurementMeasuringScreen(ReducerRippleMeasurementConditions conditions)
         {
+            var sessionFolder = SessionStorage.CreateSession("減速機うねり測定");
+            SessionStorage.SaveConditions(sessionFolder, conditions);
+
             var screen = new ReducerRippleMeasurementMeasuringScreen(conditions);
             screen.NextRequested += (_, measuredConditions) => ShowReducerRippleMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
@@ -143,6 +152,9 @@ namespace App
 
         private void ShowGeometryErrorMeasurementMeasuringScreen(GeometryErrorMeasurementConditions conditions)
         {
+            var sessionFolder = SessionStorage.CreateSession("機構誤差測定");
+            SessionStorage.SaveConditions(sessionFolder, conditions);
+
             var screen = new GeometryErrorMeasurementMeasuringScreen(conditions);
             screen.NextRequested += (_, measuredConditions) => ShowGeometryErrorMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
@@ -166,6 +178,9 @@ namespace App
 
         private void ShowPositionAccuracyMeasurementMeasuringScreen(PositionAccuracyMeasurementConditions conditions)
         {
+            var sessionFolder = SessionStorage.CreateSession("位置精度効果測定");
+            SessionStorage.SaveConditions(sessionFolder, conditions);
+
             var screen = new PositionAccuracyMeasurementMeasuringScreen(conditions);
             screen.NextRequested += (_, measuredConditions) => ShowPositionAccuracyMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
@@ -189,6 +204,9 @@ namespace App
 
         private void ShowTrajectoryAccuracyMeasurementMeasuringScreen(TrajectoryAccuracyMeasurementConditions conditions)
         {
+            var sessionFolder = SessionStorage.CreateSession("軌跡精度効果測定");
+            SessionStorage.SaveConditions(sessionFolder, conditions);
+
             var screen = new TrajectoryAccuracyMeasurementMeasuringScreen(conditions);
             screen.NextRequested += (_, measuredConditions) => ShowTrajectoryAccuracyMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
