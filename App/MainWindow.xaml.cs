@@ -77,7 +77,7 @@ namespace App
             var sessionFolder = SessionStorage.CreateSession("ツール測定");
             SessionStorage.SaveConditions(sessionFolder, conditions);
 
-            var screen = new ToolMeasurementMeasuringScreen(conditions);
+            var screen = new ToolMeasurementMeasuringScreen(sessionFolder, conditions);
             screen.NextRequested += (_, measuredConditions) => ShowToolMeasurementResultScreen(measuredConditions);
             ScreenHost.Content = screen;
         }

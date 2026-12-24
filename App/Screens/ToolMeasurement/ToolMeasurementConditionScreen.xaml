@@ -63,9 +63,14 @@
                             <TextBox x:Name="J5StartTextBox" Style="{StaticResource ModernTextBox}" Width="120"
                                      HorizontalAlignment="Left" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
                         </StackPanel>
-                        <StackPanel>
+                        <StackPanel Margin="0,0,16,0">
                             <TextBlock Text="終了角度" Style="{StaticResource FieldLabel}"/>
                             <TextBox x:Name="J5EndTextBox" Style="{StaticResource ModernTextBox}" Width="120"
+                                     HorizontalAlignment="Left" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="ステップ幅" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="J5StepTextBox" Style="{StaticResource ModernTextBox}" Width="120"
                                      HorizontalAlignment="Left" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
                         </StackPanel>
                     </StackPanel>
@@ -81,9 +86,14 @@
                             <TextBox x:Name="J6StartTextBox" Style="{StaticResource ModernTextBox}" Width="120"
                                      HorizontalAlignment="Left" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
                         </StackPanel>
-                        <StackPanel>
+                        <StackPanel Margin="0,0,16,0">
                             <TextBlock Text="終了角度" Style="{StaticResource FieldLabel}"/>
                             <TextBox x:Name="J6EndTextBox" Style="{StaticResource ModernTextBox}" Width="120"
+                                     HorizontalAlignment="Left" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="ステップ幅" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="J6StepTextBox" Style="{StaticResource ModernTextBox}" Width="120"
                                      HorizontalAlignment="Left" PreviewTextInput="NumericTextBox_PreviewTextInput"/>
                         </StackPanel>
                     </StackPanel>

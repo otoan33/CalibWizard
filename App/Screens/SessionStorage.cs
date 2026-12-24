@@ -32,5 +32,33 @@ namespace App.Screens
             var json = JsonSerializer.Serialize(conditions, JsonOptions);
             File.WriteAllText(Path.Combine(sessionFolder, "conditions.json"), json);
         }
+
+        /// <summary>
+        /// セッションフォルダにCSVファイルを新規作成する。
+        /// </summary>
+        public static StreamWriter CreateCsv(string sessionFolder, string fileName, string header)
+        {
+            var path = Path.Combine(sessionFolder, fileName);
+            var writer = new StreamWriter(path, append: false);
+            writer.WriteLine(header);
+            return writer;
+        }
+
+        /// <summary>
+        /// CSVファイルに1行書き込む。
+        /// </summary>
+        public static void WriteCsvLine(StreamWriter writer, string line)
+        {
+            writer.WriteLine(line);
+        }
+
+        /// <summary>
+        /// CSVファイルを閉じる。
+        /// </summary>
+        public static void CloseCsv(StreamWriter writer)
+        {
+            writer.Flush();
+            writer.Close();
+        }
     }
 }

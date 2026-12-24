@@ -29,7 +29,7 @@ namespace App.Screens
             var textBoxes = new[]
             {
                 J1TextBox, J2TextBox, J3TextBox, J4TextBox, J5TextBox, J6TextBox,
-                J5StartTextBox, J5EndTextBox, J6StartTextBox, J6EndTextBox,
+                J5StartTextBox, J5EndTextBox, J5StepTextBox, J6StartTextBox, J6EndTextBox, J6StepTextBox,
             };
 
             if (textBoxes.Any(tb => string.IsNullOrWhiteSpace(tb.Text)))
@@ -59,15 +59,23 @@ namespace App.Screens
 
             var j5Start = 0.0;
             var j5End = 0.0;
+            var j5Step = 0.0;
             var j6Start = 0.0;
             var j6End = 0.0;
+            var j6Step = 0.0;
 
             if (double.TryParse(J5StartTextBox.Text, out j5Start) &
-                double.TryParse(J5EndTextBox.Text, out j5End))
+                double.TryParse(J5EndTextBox.Text, out j5End) &
+                double.TryParse(J5StepTextBox.Text, out j5Step))
             {
                 if (j5Start >= j5End)
                 {
                     errors.Add("NG：J5単軸測定は開始角度が終了角度より小さい値である必要があります。");
+                }
+
+                if (j5Step <= 0)
+                {
+                    errors.Add("NG：J5単軸測定のステップ幅は0より大きい値である必要があります。");
                 }
             }
             else
@@ -76,11 +84,17 @@ namespace App.Screens
             }
 
             if (double.TryParse(J6StartTextBox.Text, out j6Start) &
-                double.TryParse(J6EndTextBox.Text, out j6End))
+                double.TryParse(J6EndTextBox.Text, out j6End) &
+                double.TryParse(J6StepTextBox.Text, out j6Step))
             {
                 if (j6Start >= j6End)
                 {
                     errors.Add("NG：J6単軸測定は開始角度が終了角度より小さい値である必要があります。");
+                }
+
+                if (j6Step <= 0)
+                {
+                    errors.Add("NG：J6単軸測定のステップ幅は0より大きい値である必要があります。");
                 }
             }
             else
@@ -106,8 +120,10 @@ namespace App.Screens
                 J6 = j6,
                 J5Start = j5Start,
                 J5End = j5End,
+                J5Step = j5Step,
                 J6Start = j6Start,
                 J6End = j6End,
+                J6Step = j6Step,
             };
             NextRequested?.Invoke(this, conditions);
         }
