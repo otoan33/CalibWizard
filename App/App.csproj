@@ -8,4 +8,24 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <!-- dotnet publish -p:PublishSingleFile=true -p:SelfContained=true -r win-x64 の際に
+       PythonRuntime一式を1つのexeへ自己展開可能な形で含めるための設定。 -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="pythonnet" Version="3.2.1" />
+  </ItemGroup>
+
+  <!-- 組み込みPython（scripts/setup-python-runtime.ps1で用意）一式をビルド出力にコピーする。
+       PythonRuntime/python はローカルセットアップ物のため .gitignore 対象だが、
+       存在すればここでそのまま出力・公開物に含まれる。 -->
+  <ItemGroup>
+    <Content Include="PythonRuntime\**" Exclude="PythonRuntime\README.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

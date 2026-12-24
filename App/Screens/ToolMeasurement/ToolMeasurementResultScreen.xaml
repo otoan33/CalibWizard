@@ -11,27 +11,23 @@
                     Click="FinishButton_Click"/>
         </StackPanel>
 
-        <StackPanel>
-            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
-                <StackPanel>
-                    <TextBlock Text="基準位置" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,8"/>
-                    <TextBlock x:Name="ReferencePositionText" Style="{StaticResource BodyText}"/>
-                </StackPanel>
-            </Border>
+        <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="基準位置" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,4"/>
+                <TextBlock x:Name="ReferencePositionText" Style="{StaticResource BodyText}" Margin="0,0,0,12"/>
+                <TextBlock Text="J5単軸測定" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,4"/>
+                <TextBlock x:Name="J5RangeText" Style="{StaticResource BodyText}" Margin="0,0,0,12"/>
+                <TextBlock Text="J6単軸測定" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,4"/>
+                <TextBlock x:Name="J6RangeText" Style="{StaticResource BodyText}"/>
+            </StackPanel>
+        </Border>
 
-            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
-                <StackPanel>
-                    <TextBlock Text="J5単軸測定" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,8"/>
-                    <TextBlock x:Name="J5RangeText" Style="{StaticResource BodyText}"/>
-                </StackPanel>
-            </Border>
-
-            <Border Style="{StaticResource Card}">
-                <StackPanel>
-                    <TextBlock Text="J6単軸測定" Style="{StaticResource FieldLabel}" FontSize="15" Margin="0,0,0,8"/>
-                    <TextBlock x:Name="J6RangeText" Style="{StaticResource BodyText}"/>
-                </StackPanel>
-            </Border>
-        </StackPanel>
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Image x:Name="FigureImage" Stretch="Uniform"/>
+                <TextBlock x:Name="FigureStatusText" Text="図を作成中..." Style="{StaticResource BodyText}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
     </DockPanel>
 </UserControl>

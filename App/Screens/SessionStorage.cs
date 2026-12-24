@@ -18,7 +18,9 @@ namespace App.Screens
         /// </summary>
         public static string CreateSession(string processName)
         {
-            var resultsRoot = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Results");
+            // 単一exeでは BaseDirectory が一時展開先になるため、exeのあるフォルダを基準にする。
+            var exeDirectory = Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory;
+            var resultsRoot = Path.Combine(exeDirectory, "Results");
             var sessionFolder = Path.Combine(resultsRoot, $"{DateTime.Now:yyyyMMdd_HHmmss}_{processName}");
             Directory.CreateDirectory(sessionFolder);
             return sessionFolder;

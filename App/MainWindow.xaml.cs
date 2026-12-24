@@ -78,13 +78,13 @@ namespace App
             SessionStorage.SaveConditions(sessionFolder, conditions);
 
             var screen = new ToolMeasurementMeasuringScreen(sessionFolder, conditions);
-            screen.NextRequested += (_, measuredConditions) => ShowToolMeasurementResultScreen(measuredConditions);
+            screen.NextRequested += (_, measuredConditions) => ShowToolMeasurementResultScreen(sessionFolder, measuredConditions);
             ScreenHost.Content = screen;
         }
 
-        private void ShowToolMeasurementResultScreen(ToolMeasurementConditions conditions)
+        private void ShowToolMeasurementResultScreen(string sessionFolder, ToolMeasurementConditions conditions)
         {
-            var screen = new ToolMeasurementResultScreen(conditions);
+            var screen = new ToolMeasurementResultScreen(sessionFolder, conditions);
             screen.ApplyRequested += (_, _) => MessageBox.Show("適用しました。", "適用");
             screen.FinishRequested += (_, _) => ShowSelectionScreen();
             ScreenHost.Content = screen;

@@ -48,3 +48,7 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 .DS_Store
+
+# Embedded Python runtime (downloaded locally via scripts/setup-python-runtime.ps1)
+App/PythonRuntime/python/
+__pycache__/
