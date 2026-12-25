@@ -17,6 +17,18 @@ namespace App.Screens
         public TrajectoryAccuracyMeasurementConditionScreen()
         {
             InitializeComponent();
+            ApplyDefaults();
+        }
+
+        private void ApplyDefaults()
+        {
+            var defaults = DefaultConditions.Load("TrajectoryAccuracyMeasurement");
+            ToolNumberTextBox.Text = defaults.GetText("ToolNumber");
+            HandMassTextBox.Text = defaults.GetText("HandMass");
+            CenterOfGravityXTextBox.Text = defaults.GetText("CenterOfGravityX");
+            CenterOfGravityYTextBox.Text = defaults.GetText("CenterOfGravityY");
+            CenterOfGravityZTextBox.Text = defaults.GetText("CenterOfGravityZ");
+            MeasurementPointFileTextBox.Text = defaults.GetText("MeasurementPointFilePath");
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)

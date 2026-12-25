@@ -12,6 +12,8 @@ namespace App
         public MainWindow()
         {
             InitializeComponent();
+            // 起動した時点でユーザーが編集できるように、ひな形を用意しておく。
+            DefaultConditions.EnsureFileExists();
             ShowSelectionScreen();
         }
 

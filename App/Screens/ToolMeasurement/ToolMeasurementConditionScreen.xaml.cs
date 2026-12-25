@@ -17,6 +17,24 @@ namespace App.Screens
         public ToolMeasurementConditionScreen()
         {
             InitializeComponent();
+            ApplyDefaults();
+        }
+
+        private void ApplyDefaults()
+        {
+            var defaults = DefaultConditions.Load("ToolMeasurement");
+            J1TextBox.Text = defaults.GetText("J1");
+            J2TextBox.Text = defaults.GetText("J2");
+            J3TextBox.Text = defaults.GetText("J3");
+            J4TextBox.Text = defaults.GetText("J4");
+            J5TextBox.Text = defaults.GetText("J5");
+            J6TextBox.Text = defaults.GetText("J6");
+            J5StartTextBox.Text = defaults.GetText("J5Start");
+            J5EndTextBox.Text = defaults.GetText("J5End");
+            J5StepTextBox.Text = defaults.GetText("J5Step");
+            J6StartTextBox.Text = defaults.GetText("J6Start");
+            J6EndTextBox.Text = defaults.GetText("J6End");
+            J6StepTextBox.Text = defaults.GetText("J6Step");
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)

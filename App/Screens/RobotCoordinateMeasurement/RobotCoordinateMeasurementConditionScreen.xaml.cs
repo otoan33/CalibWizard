@@ -16,6 +16,15 @@ namespace App.Screens
         public RobotCoordinateMeasurementConditionScreen()
         {
             InitializeComponent();
+            ApplyDefaults();
+        }
+
+        private void ApplyDefaults()
+        {
+            var defaults = DefaultConditions.Load("RobotCoordinateMeasurement");
+            XOffsetTextBox.Text = defaults.GetText("XOffset");
+            YOffsetTextBox.Text = defaults.GetText("YOffset");
+            ZOffsetTextBox.Text = defaults.GetText("ZOffset");
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)

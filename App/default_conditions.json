@@ -1,0 +1,58 @@
+// 条件設定画面の初期値です。null の項目は空欄で表示されます。
+// 編集した内容は、次に条件設定画面を開いたときに反映されます。
+// ファイルパスの区切りは "\\" か "/" で書いてください。
+{
+  "ToolMeasurement": {
+    "J1": null,
+    "J2": null,
+    "J3": null,
+    "J4": null,
+    "J5": null,
+    "J6": null,
+    "J5Start": null,
+    "J5End": null,
+    "J5Step": null,
+    "J6Start": null,
+    "J6End": null,
+    "J6Step": null
+  },
+  "RobotCoordinateMeasurement": {
+    "XOffset": null,
+    "YOffset": null,
+    "ZOffset": null
+  },
+  "ReducerRippleMeasurement": {
+    "TargetAxis": null,
+    "J1": null,
+    "J2": null,
+    "J3": null,
+    "J4": null,
+    "J5": null,
+    "J6": null,
+    "AngleMovement": null
+  },
+  "GeometryErrorMeasurement": {
+    "ToolNumber": null,
+    "HandMass": null,
+    "CenterOfGravityX": null,
+    "CenterOfGravityY": null,
+    "CenterOfGravityZ": null,
+    "MeasurementPointFilePath": null
+  },
+  "PositionAccuracyMeasurement": {
+    "ToolNumber": null,
+    "HandMass": null,
+    "CenterOfGravityX": null,
+    "CenterOfGravityY": null,
+    "CenterOfGravityZ": null,
+    "MeasurementPointFilePath": null
+  },
+  "TrajectoryAccuracyMeasurement": {
+    "ToolNumber": null,
+    "HandMass": null,
+    "CenterOfGravityX": null,
+    "CenterOfGravityY": null,
+    "CenterOfGravityZ": null,
+    "MeasurementPointFilePath": null
+  }
+}

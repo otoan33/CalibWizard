@@ -16,6 +16,29 @@ namespace App.Screens
         public ReducerRippleMeasurementConditionScreen()
         {
             InitializeComponent();
+            ApplyDefaults();
+        }
+
+        private void ApplyDefaults()
+        {
+            var defaults = DefaultConditions.Load("ReducerRippleMeasurement");
+            var targetAxis = defaults.GetText("TargetAxis");
+            foreach (var radioButton in new[]
+                     {
+                         AxisJ1RadioButton, AxisJ2RadioButton, AxisJ3RadioButton,
+                         AxisJ4RadioButton, AxisJ5RadioButton, AxisJ6RadioButton,
+                     })
+            {
+                radioButton.IsChecked = (string)radioButton.Tag == targetAxis;
+            }
+
+            J1TextBox.Text = defaults.GetText("J1");
+            J2TextBox.Text = defaults.GetText("J2");
+            J3TextBox.Text = defaults.GetText("J3");
+            J4TextBox.Text = defaults.GetText("J4");
+            J5TextBox.Text = defaults.GetText("J5");
+            J6TextBox.Text = defaults.GetText("J6");
+            AngleMovementTextBox.Text = defaults.GetText("AngleMovement");
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
